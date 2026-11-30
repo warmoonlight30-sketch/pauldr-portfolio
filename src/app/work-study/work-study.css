@@ -1,0 +1,504 @@
+.work-study-page {
+  background: #e7e6e2;
+  color: #191917;
+}
+
+.work-study-intro {
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10vh clamp(24px, 12vw, 220px);
+}
+
+.work-study-intro h1 {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: clamp(56px, 8.5vw, 152px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.work-study-intro a {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  padding: 8px 0;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font: 14px/1.4 Arial, sans-serif;
+  text-decoration: none;
+}
+
+.work-study-stage {
+  min-height: 100svh;
+}
+/* Work intro ink and blossom */
+.work-intro-ink {
+  position: relative;
+  width: min(100%, 650px);
+  height: clamp(40px, 4.5vw, 64px);
+  margin-top: 4px;
+  pointer-events: none;
+}
+
+.work-intro-ink svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.work-intro-ink img {
+  position: absolute;
+  left: 89%;
+  top: 53%;
+  width: clamp(36px, 4vw, 58px);
+  height: auto;
+  transform-origin: 49% 90%;
+  transform: translate(-49%, -90%) rotate(32deg);
+}
+
+.work-study-intro .work-intro-ink + a {
+  margin-top: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-intro-ink svg {
+    animation: intro-ink-draw 1.45s cubic-bezier(.24,.62,.28,1) 180ms both;
+  }
+
+  .work-intro-ink img {
+    animation: intro-sprig-appear 850ms ease-out 1.05s both;
+  }
+
+  @keyframes intro-ink-draw {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0); }
+  }
+
+  @keyframes intro-sprig-appear {
+    from { opacity: 0; scale: .92; }
+    to   { opacity: 1; scale: 1; }
+  }
+}
+/* Work heading with right-hand flowering twig */
+.work-study-intro.work-reference-intro {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  min-height: 0;
+  height: clamp(320px, 46svh, 520px);
+  padding: clamp(75px, 14svh, 155px) 0 0;
+}
+
+.work-heading-row {
+  width: 60%;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.work-heading-row h1 {
+  margin: 0;
+  font-size: clamp(44px, 3.4vw, 68px);
+  font-weight: 500;
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+
+.work-heading-row p {
+  width: 35%;
+  margin: 0;
+  font: 400 clamp(13px, .93vw, 17px)/1.35 Arial, sans-serif;
+  color: #45423f;
+}
+
+.work-brush-wash {
+  display: block;
+  width: 62%;
+  height: clamp(55px, 6.5vw, 116px);
+  margin: 6px 0 0 19%;
+  overflow: visible;
+}
+
+.work-flowering-twig {
+  position: absolute;
+  width: min(36vw, 700px);
+  right: -2%;
+  top: calc(clamp(75px, 14svh, 155px) + clamp(44px, 3.4vw, 68px) + 32px);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-brush-wash { animation: work-wash-in 1.4s ease-out both; }
+  .work-flowering-twig { animation: work-twig-in 1.2s ease-out .45s both; }
+
+  @keyframes work-wash-in {
+    from { clip-path: inset(-15% 100% -15% -3%); }
+    to   { clip-path: inset(-15% -3% -15% -3%); }
+  }
+  @keyframes work-twig-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+}
+
+@media (max-width: 760px) {
+  .work-study-intro.work-reference-intro {
+    height: 345px;
+    padding-top: 60px;
+  }
+  .work-heading-row {
+    display: block;
+    width: 84%;
+  }
+  .work-heading-row h1 { font-size: 44px; }
+  .work-heading-row p {
+    width: min(74%, 300px);
+    margin-top: 14px;
+  }
+  .work-brush-wash {
+    width: 82%;
+    height: 52px;
+    margin: 7px 0 0 7%;
+  }
+  .work-flowering-twig {
+    width: min(62vw, 310px);
+    right: -5%;
+    top: 187px;
+  }
+}
+/* Work petal landing on ink water */
+.work-study-intro.work-reference-intro {
+  height: auto;
+  min-height: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.work-water-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 4px;
+}
+
+.work-water-twig {
+  transform-box: fill-box;
+  transform-origin: 100% 72%;
+}
+
+.work-drifting-petal,
+.work-water-rings {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-water-twig {
+    animation: work-twig-breeze 8s ease-in-out infinite;
+  }
+
+  .work-drifting-petal {
+    animation: work-petal-to-water 8s linear infinite;
+  }
+
+  .work-water-rings {
+    animation: work-water-impact 8s linear infinite;
+  }
+
+  @keyframes work-twig-breeze {
+    0%, 100% { transform: rotate(0deg); }
+    30%      { transform: rotate(.7deg); }
+    68%      { transform: rotate(-.4deg); }
+  }
+
+  @keyframes work-petal-to-water {
+    0%, 14% { opacity: 0; transform: translate(705px, 48px) rotate(-20deg); }
+    17%     { opacity: .95; transform: translate(702px, 49px) rotate(-12deg); }
+    30%     { opacity: .95; transform: translate(676px, 56px) rotate(46deg); }
+    44%     { opacity: .9; transform: translate(642px, 59px) rotate(108deg) scale(.8, 1); }
+    58%     { opacity: .9; transform: translate(608px, 75px) rotate(62deg); }
+    69%     { opacity: .85; transform: translate(569px, 83px) rotate(6deg); }
+    75%     { opacity: .8; transform: translate(550px, 94px) rotate(-18deg) scale(1, .48); }
+    84%     { opacity: 0; transform: translate(548px, 94px) rotate(-15deg) scale(1, .35); }
+    100%    { opacity: 0; transform: translate(548px, 94px); }
+  }
+
+  @keyframes work-water-impact {
+    0%, 74.9% { opacity: 0; transform: scale(.08); }
+    75%       { opacity: .55; transform: scale(.08); }
+    81%       { opacity: .46; transform: scale(.55); }
+    90%       { opacity: .23; transform: scale(1.05); }
+    100%      { opacity: 0; transform: scale(1.4); }
+  }
+}
+
+@media (max-width: 760px) {
+  .work-study-intro.work-reference-intro { padding-bottom: 20px; }
+  .work-water-scene {
+    width: 155%;
+    max-width: none;
+    margin-left: -55%;
+    margin-top: 10px;
+  }
+}
+/* Reflected Work and watercolor twig breeze */
+.work-water-word {
+  font: 500 34px Arial, sans-serif;
+  letter-spacing: -1.9px;
+}
+
+@media (max-width: 760px) {
+  /* Align the reflection with the mobile heading inside the wider SVG. */
+  .work-water-word { x: 40.65%; font-size: 46px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-water-twig {
+    transform-box: fill-box;
+    transform-origin: 100% 73%;
+    animation: work-twig-in-the-wind 8s ease-in-out infinite;
+  }
+
+  @keyframes work-twig-in-the-wind {
+    0%, 100% { transform: rotate(0deg); }
+    16%      { transform: rotate(1.35deg); }
+    36%      { transform: rotate(-.85deg); }
+    55%      { transform: rotate(.52deg); }
+    72%      { transform: rotate(-.3deg); }
+    87%      { transform: rotate(.14deg); }
+  }
+}
+/* Drifting petals and matching impacts */
+.pond-petal, .pond-impact { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pond-petal { animation: pond-petal-flight 8s linear infinite; }
+  .pond-impact { animation: pond-petal-impact 8s ease-out infinite; }
+
+  @keyframes pond-petal-flight {
+    0%, 12% {
+      opacity: 0;
+      transform: translate(var(--sx), var(--sy)) rotate(-18deg);
+    }
+    16% {
+      opacity: .95;
+      transform: translate(var(--sx), var(--sy)) rotate(-10deg);
+    }
+    44% {
+      opacity: .95;
+      transform: translate(var(--mx), var(--my)) rotate(85deg) scale(.67, 1);
+    }
+    61% {
+      opacity: .9;
+      transform: translate(calc(var(--ex) + 28px), calc(var(--ey) - 12px))
+                 rotate(34deg);
+    }
+    74% {
+      opacity: .86;
+      transform: translate(var(--ex), var(--ey)) rotate(var(--turn)) scale(1, .5);
+    }
+    86%, 100% {
+      opacity: 0;
+      transform: translate(calc(var(--ex) - 3px), var(--ey))
+                 rotate(var(--turn)) scale(1, .35);
+    }
+  }
+
+  @keyframes pond-petal-impact {
+    0%, 73.9% { opacity: 0; transform: scale(.07); }
+    74%       { opacity: .56; transform: scale(.07); }
+    82%       { opacity: .42; transform: scale(.65); }
+    92%       { opacity: .19; transform: scale(1.12); }
+    100%      { opacity: 0; transform: scale(1.42); }
+  }
+}
+/* Mobile Work: heading, painted water, description */
+@media (max-width: 760px) {
+  .work-study-intro.work-reference-intro {
+    --work-gutter: 5%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "heading"
+      "painting"
+      "description";
+    align-content: start;
+    align-items: start;
+    gap: 0;
+    height: auto;
+    min-height: 0;
+    padding: clamp(54px, 10svh, 88px) 0 40px;
+    overflow: hidden;
+  }
+
+  /* Put the heading and paragraph on either side of the illustration. */
+  .work-reference-intro .work-heading-row {
+    display: contents;
+  }
+
+  .work-reference-intro .work-heading-row h1 {
+    grid-area: heading;
+    margin: 0 var(--work-gutter);
+    font-size: clamp(31px, 8.4vw, 43px);
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+
+  .work-reference-intro .work-water-scene {
+    grid-area: painting;
+    display: block;
+    width: 160%;
+    max-width: none;
+    height: auto;
+    margin: 0 0 0 -57%;
+    mask-image: linear-gradient(
+      to right, transparent 35.6%, black 39.2%, black 100%
+    );
+  }
+
+  /* Align the mirror lettering under the heading after the mobile crop. */
+  .work-water-scene g[mask="url(#work-reflection-mask)"] {
+    transform: translateX(187.5px);
+  }
+
+  .work-water-scene .work-water-word {
+    x: 200px;
+    font-size: 52px;
+    letter-spacing: -2.8px;
+  }
+
+  .work-reference-intro .work-heading-row p {
+    grid-area: description;
+    width: auto;
+    max-width: 34ch;
+    margin: 0 var(--work-gutter);
+    font-size: clamp(14px, 3.8vw, 16px);
+    line-height: 1.45;
+    color: #45423f;
+  }
+}
+/* Mobile reference crop and larger falling petal */
+@media (max-width: 760px) {
+  .work-study-intro.work-reference-intro {
+    --work-gutter: 5%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "painting" "description";
+    align-content: start;
+    gap: 0;
+    height: auto;
+    min-height: 0;
+    padding: clamp(66px, 12svh, 100px) 0 34px;
+  }
+
+  .work-reference-intro .work-heading-row { display: contents; }
+
+  .work-reference-intro .work-heading-row h1 {
+    grid-area: heading;
+    margin: 0 var(--work-gutter);
+    font: 500 clamp(34px, 9.15vw, 40px)/1 Arial, sans-serif;
+    letter-spacing: -.055em;
+  }
+
+  .work-reference-intro .work-water-scene {
+    grid-area: painting;
+    display: block;
+    width: 200%;
+    max-width: none;
+    height: auto;
+    margin: -.5em 0 -6.8vw -100%;
+    mask-image: none;
+    pointer-events: none;
+  }
+
+  /* Keep the broad wash under the heading as the twig enters from the right. */
+  .work-water-scene g[mask="url(#brush-soft-ends)"] {
+    transform: matrix(.8, 0, 0, 1, 364, 20);
+  }
+
+  .work-water-scene g[mask="url(#work-reflection-mask)"] {
+    transform: translate(325px, 20px);
+  }
+
+  .work-water-scene .work-water-word {
+    x: 200px;
+    font-size: 45px;
+    letter-spacing: -2px;
+  }
+
+  .work-reference-intro .work-heading-row p {
+    grid-area: description;
+    width: auto;
+    max-width: 34ch;
+    margin: 0 var(--work-gutter);
+    font: 400 clamp(16px, 4.3vw, 18px)/1.5 Arial, sans-serif;
+    letter-spacing: -.025em;
+    color: #45423f;
+  }
+
+  /* Scale only the PNG around its center, keeping its flight path intact. */
+  .pond-petal image {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(2.15);
+  }
+
+  .pond-petal,
+  .pond-impact-position {
+    --landing-x: calc(var(--ex) * .8 + 364px);
+    --landing-y: calc(var(--ey) + 20px);
+  }
+
+  .pond-impact-position {
+    transform: translate(var(--landing-x), var(--landing-y));
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .pond-petal { animation-name: mobile-petal-to-water; }
+
+  @keyframes mobile-petal-to-water {
+    0%, 12% {
+      opacity: 0;
+      transform: translate(var(--sx), var(--sy)) rotate(-18deg);
+    }
+    16% {
+      opacity: .95;
+      transform: translate(var(--sx), var(--sy)) rotate(-10deg);
+    }
+    45% {
+      opacity: .95;
+      transform:
+        translate(calc((var(--sx) + var(--landing-x)) / 2 - 12px),
+                  calc((var(--sy) + var(--landing-y)) / 2 - 6px))
+        rotate(75deg) scale(.72, 1);
+    }
+    74% {
+      opacity: .86;
+      transform: translate(var(--landing-x), var(--landing-y))
+                 rotate(var(--turn)) scale(1, .5);
+    }
+    86%, 100% {
+      opacity: 0;
+      transform: translate(calc(var(--landing-x) - 3px), var(--landing-y))
+                 rotate(var(--turn)) scale(1, .35);
+    }
+  }
+}
+/* Desktop gap between the hero and Work */
+@media (min-width: 761px) {
+  #portfolio-work .work-study-intro.work-reference-intro {
+    padding-top: calc(clamp(75px, 14svh, 155px) + 90px);
+  }
+}

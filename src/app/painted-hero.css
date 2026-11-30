@@ -1,0 +1,554 @@
+.painted-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100svh;
+  min-height: 580px;
+  background: #e7e6e2;
+  color: #191917;
+  font-family: Arial, sans-serif;
+}
+.painted-hero h1 {
+  position: absolute;
+  top: 12%;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(90px, 19vw, 410px);
+  line-height: .9;
+  font-weight: 500;
+  letter-spacing: -.075em;
+  white-space: nowrap;
+}
+.painted-hero img { display: block; }
+.ph-mountains, .ph-pine, .ph-maple, .ph-skills, .ph-caption {
+  position: absolute;
+}
+.ph-mountains {
+  top: 30%; left: 0; width: 100%; height: 49%;
+  object-fit: fill; pointer-events: none;
+}
+.ph-pine { left: -2%; top: 19%; width: 25%; }
+.ph-maple { right: -1%; top: -2%; width: 21%; transform-origin: 98% 4%; }
+
+.ph-caption { left: 5%; bottom: 8%; }
+.ph-caption p {
+  margin: 0 0 20px;
+  font-size: clamp(22px, 2.35vw, 46px);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+.ph-caption a {
+  display: inline-flex; align-items: center; gap: 24px;
+  padding: 13px 18px; background: #191917; color: #faf9f5;
+  text-decoration: none; font-size: 14px;
+}
+
+.ph-skills {
+  right: -1%; bottom: 3%;
+  width: clamp(285px, 29vw, 590px);
+  aspect-ratio: 1.65;
+}
+.ph-branch {
+  position: absolute; inset: 0 0 auto; width: 100%; height: 34%;
+  object-fit: fill;
+}
+.ph-tag {
+  position: absolute;
+  width: 10.5%; height: auto;
+  transform-origin: 50% 1%;
+}
+.ph-tag:nth-of-type(2) { left: 12%; top: 18%; --beat: 4.8s; --phase: -1s; }
+.ph-tag:nth-of-type(3) { left: 32%; top: 23%; --beat: 5.6s; --phase: -3s; }
+.ph-tag:nth-of-type(4) { left: 52%; top: 24%; --beat: 5.1s; --phase: -2s; }
+.ph-tag:nth-of-type(5) { left: 72%; top: 18%; --beat: 6.1s; --phase: -4s; }
+
+.ph-leaves { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ph-leaves span { position: absolute; top: 4%; right: 9%; width: clamp(13px, 1.5vw, 28px); opacity: 0; }
+.ph-leaves img { width: 100%; }
+.ph-leaves span:nth-child(2) { right: 15%; --delay: -4s; --fall: 15s; }
+.ph-leaves span:nth-child(3) { right: 4%; --delay: -9s; --fall: 17s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ph-maple { animation: ph-breeze 8s ease-in-out infinite alternate; }
+  .ph-tag { animation: ph-swing var(--beat) ease-in-out var(--phase) infinite alternate; }
+  .ph-leaves span { animation: ph-fall var(--fall, 13s) linear var(--delay, 0s) infinite; }
+  .ph-leaves img { animation: ph-turn 2.7s ease-in-out infinite alternate; }
+  @keyframes ph-breeze { from { rotate: -.6deg; } to { rotate: 1deg; } }
+  @keyframes ph-swing { from { rotate: -3deg; } to { rotate: 3.5deg; } }
+  @keyframes ph-turn {
+    from { transform: rotate(-35deg) scaleX(.45); }
+    to { transform: rotate(48deg) scaleX(1); }
+  }
+  @keyframes ph-fall {
+    0% { opacity: 0; transform: translate(0,0); }
+    9% { opacity: .75; }
+    38% { transform: translate(-8vw,30vh); }
+    63% { transform: translate(-5vw,54vh); }
+    88% { opacity: .55; }
+    100% { opacity: 0; transform: translate(-15vw,94vh); }
+  }
+}
+
+@media (max-width: 760px) {
+  .painted-hero { height: auto; min-height: max(740px, 100svh); }
+  .painted-hero h1 { top: 15%; font-size: 21vw; }
+  .ph-mountains { top: 18%; height: 28%; }
+  .ph-pine { top: 18%; width: 29%; }
+  .ph-maple { width: 32%; }
+  .ph-caption { top: 44%; bottom: auto; }
+  .ph-skills { width: min(80%, 345px); right: -1%; bottom: 3%; }
+}
+/* Grabbable skill papers */
+.ph-skills .ph-tag {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: 50% 1%;
+}
+.ph-skills .ph-tag[data-held="true"] {
+  cursor: grabbing;
+  z-index: 2;
+}
+/* Closer skill tag spacing */
+.ph-skills .ph-tag:nth-of-type(2) { left: 21%; }
+.ph-skills .ph-tag:nth-of-type(3) { left: 35%; }
+.ph-skills .ph-tag:nth-of-type(4) { left: 49%; }
+.ph-skills .ph-tag:nth-of-type(5) { left: 63%; }
+/* Painted landscape motion and developer intro */
+.painted-hero .ph-maple {
+  animation: none;
+  transform-origin: 98% 4%;
+}
+
+.painted-hero .ph-pine { transform-origin: 0% 73%; }
+.painted-hero .ph-mountains { left: -1%; width: 102%; }
+.painted-hero .ph-leaves { inset: -24px; }
+.ph-maple, .ph-pine { pointer-events: none; }
+
+.painted-hero .ph-caption {
+  left: clamp(22px, 3.2vw, 68px);
+  bottom: clamp(26px, 5.5vh, 76px);
+  width: min(37vw, 620px);
+}
+
+.ph-caption h2 {
+  max-width: 15ch;
+  margin: 0 0 14px;
+  font-size: clamp(34px, min(3.65vw, 6vh), 72px);
+  font-weight: 500;
+  line-height: 0.99;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.painted-hero .ph-caption p {
+  max-width: 44ch;
+  margin: 0 0 18px;
+  font-size: clamp(14px, 1.03vw, 18px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -.012em;
+}
+
+@media (max-width: 760px) {
+  .painted-hero {
+    height: auto;
+    min-height: max(790px, 100svh);
+  }
+  .painted-hero .ph-caption {
+    left: 5%;
+    top: 35%;
+    bottom: auto;
+    width: 89%;
+  }
+  .ph-caption h2 { font-size: clamp(32px, 8vw, 44px); }
+  .painted-hero .ph-caption p { max-width: 35ch; }
+  .painted-hero .ph-skills { bottom: 2%; }
+}
+/* Falling maple leaf sizes */
+.ph-leaves > span:nth-child(1) { width: clamp(30px, 2.6vw, 48px); }
+.ph-leaves > span:nth-child(2) { width: clamp(42px, 3.8vw, 70px); }
+.ph-leaves > span:nth-child(3) { width: clamp(56px, 5vw, 92px); }
+/* Mobile painted hero composition */
+.ph-mobile-nav { display: none; }
+
+@media (max-width: 760px) {
+  .painted-hero {
+    --scene-height: clamp(300px, 50svh, 495px);
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    padding: var(--scene-height) 0 0;
+    box-sizing: border-box;
+  }
+
+  .ph-mobile-nav {
+    display: flex;
+    position: absolute;
+    z-index: 6;
+    inset: 12px 4% auto;
+    align-items: flex-start;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .ph-mobile-nav a, .ph-mobile-nav details { pointer-events: auto; }
+  .ph-mobile-nav .ph-monogram {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    color: #f6f4ee;
+    background: #20201e;
+    font: 600 21px/1 Georgia, serif;
+    text-decoration: none;
+  }
+  .ph-mobile-nav details { position: relative; }
+  .ph-mobile-nav summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    list-style: none;
+    cursor: pointer;
+    border-radius: 50%;
+    background: rgb(245 244 239 / 88%);
+  }
+  .ph-mobile-nav summary::-webkit-details-marker { display: none; }
+  .ph-mobile-nav summary span {
+    width: 19px;
+    height: 7px;
+    border-block: 1px solid #242421;
+  }
+  .ph-mobile-nav nav {
+    position: absolute;
+    right: 0;
+    top: 48px;
+    min-width: 112px;
+    border: 1px solid #514e48;
+    background: #f5f4ef;
+  }
+  .ph-mobile-nav nav a {
+    display: block;
+    padding: 12px 16px;
+    color: #222;
+    text-decoration: none;
+  }
+
+  .painted-hero h1 {
+    z-index: 0;
+    top: clamp(45px, 6svh, 65px);
+    left: 0;
+    width: max-content;
+    max-width: none;
+    font-size: clamp(128px, 48vw, 320px);
+    line-height: .85;
+    letter-spacing: -.075em;
+    transform: translateX(-3vw);
+  }
+
+  .painted-hero .ph-mountains {
+    top: calc(var(--scene-height) * .48);
+    height: calc(var(--scene-height) * .75);
+    width: 145%;
+    left: -22%;
+    z-index: 1;
+  }
+  .painted-hero .ph-pine {
+    top: calc(var(--scene-height) * .38);
+    left: -8%;
+    width: 55%;
+    z-index: 2;
+  }
+  .painted-hero .ph-maple {
+    top: 4%;
+    right: -7%;
+    width: 76%;
+    z-index: 2;
+  }
+
+  /* Leaves drift through the picture area above the reading area. */
+  .painted-hero .ph-leaves {
+    inset: 0 -24px auto;
+    height: var(--scene-height);
+    z-index: 3;
+  }
+
+  .painted-hero .ph-caption {
+    position: relative;
+    inset: auto;
+    z-index: 4;
+    width: auto;
+    margin: 0 5%;
+  }
+  .painted-hero .ph-caption h2 {
+    max-width: 17ch;
+    font-size: clamp(32px, 8.5vw, 48px);
+    line-height: 1.02;
+    margin-bottom: 18px;
+  }
+  .painted-hero .ph-caption p {
+    max-width: 37ch;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+  }
+
+  /* In-flow placement keeps the strings below the button as text wraps. */
+  .painted-hero .ph-skills {
+    position: relative;
+    inset: auto;
+    align-self: flex-end;
+    flex: none;
+    width: min(97%, 470px);
+    margin: 20px -1% 0 0;
+    scroll-margin-top: 24px;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .painted-hero h1 {
+    animation: ph-mobile-name-drift 12s ease-in-out infinite alternate;
+  }
+  @keyframes ph-mobile-name-drift {
+    from { transform: translateX(-3vw); }
+    to   { transform: translateX(calc(97vw - 100%)); }
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .painted-hero h1 {
+    width: 100%;
+    font-size: 21vw;
+    transform: none;
+    text-align: center;
+  }
+}
+/* Maple leaves across the hero sky */
+.painted-hero .ph-leaves > span {
+  top: -100px;
+  left: var(--start);
+  right: auto;
+  width: var(--size);
+}
+
+.painted-hero .ph-leaves > span:nth-child(1) {
+  --start: 4%;  --size: clamp(26px, 2.6vw, 48px);
+  --fall: 14s; --delay: -4s;   --drift: 8vw;
+}
+.painted-hero .ph-leaves > span:nth-child(2) {
+  --start: 20%; --size: clamp(42px, 4vw, 72px);
+  --fall: 17s; --delay: -12s;  --drift: -6vw;
+}
+.painted-hero .ph-leaves > span:nth-child(3) {
+  --start: 34%; --size: clamp(23px, 2.3vw, 43px);
+  --fall: 19s; --delay: -6s;   --drift: 9vw;
+}
+.painted-hero .ph-leaves > span:nth-child(4) {
+  --start: 49%; --size: clamp(34px, 3.4vw, 62px);
+  --fall: 16s; --delay: -13s;  --drift: -8vw;
+}
+.painted-hero .ph-leaves > span:nth-child(5) {
+  --start: 62%; --size: clamp(25px, 2.5vw, 46px);
+  --fall: 21s; --delay: -3s;   --drift: 7vw;
+}
+.painted-hero .ph-leaves > span:nth-child(6) {
+  --start: 76%; --size: clamp(50px, 5vw, 92px);
+  --fall: 15s; --delay: -8s;   --drift: -10vw;
+}
+.painted-hero .ph-leaves > span:nth-child(7) {
+  --start: 91%; --size: clamp(31px, 3vw, 56px);
+  --fall: 18s; --delay: -15s;  --drift: -7vw;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .painted-hero .ph-leaves > span {
+    animation:
+      ph-sky-descent var(--fall) linear var(--delay) infinite,
+      ph-sky-sway 5.8s ease-in-out var(--delay) infinite alternate;
+  }
+  .painted-hero .ph-leaves > span:nth-child(even) {
+    animation-direction: normal, alternate-reverse;
+    animation-duration: var(--fall), 4.3s;
+  }
+  .painted-hero .ph-leaves > span img {
+    animation-delay: var(--delay);
+  }
+
+  @keyframes ph-sky-descent {
+    0%   { top: -100px; opacity: 0; }
+    12%  { opacity: .72; }
+    82%  { opacity: .65; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  @keyframes ph-sky-sway {
+    from { transform: translateX(0) rotate(-12deg); }
+    to   { transform: translateX(var(--drift)) rotate(16deg); }
+  }
+}
+/* Soft edges for the drifting mobile wordmark */
+.ph-name-window { display: contents; }
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .painted-hero .ph-name-window {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    --name-fade: linear-gradient(
+      to right,
+      transparent 0%,
+      rgb(0 0 0 / .18) 3%,
+      rgb(0 0 0 / .72) 8%,
+      black 14%,
+      black 86%,
+      rgb(0 0 0 / .72) 92%,
+      rgb(0 0 0 / .18) 97%,
+      transparent 100%
+    );
+    -webkit-mask-image: var(--name-fade);
+    mask-image: var(--name-fade);
+  }
+}
+/* Mobile wordmark passing behind the maple */
+.ph-name-copy[aria-hidden="true"] { display: none; }
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .painted-hero .ph-name-window {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .painted-hero .ph-name-window h1 {
+    position: absolute;
+    top: clamp(55px, 8.2svh, 84px);
+    left: 0;
+    display: flex;
+    width: max-content;
+    max-width: none;
+    margin: 0;
+    color: #50504e;
+    font-family: Arial, sans-serif;
+    font-size: clamp(160px, 59vw, 365px);
+    font-weight: 500;
+    line-height: .85;
+    letter-spacing: -.065em;
+    white-space: nowrap;
+    animation: ph-name-pass 14s linear infinite;
+    animation-delay: -1.5s;
+  }
+
+  .ph-name-window .ph-name-copy,
+  .ph-name-window .ph-name-copy[aria-hidden="true"] {
+    display: block;
+    flex: none;
+    padding-right: .26em;
+  }
+
+  @keyframes ph-name-pass {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+}
+
+@media (max-width: 760px) {
+  .painted-hero .ph-maple {
+    filter: blur(.7px);
+  }
+}
+/* Maple ink fading and desktop hero composition */
+.ph-desktop-nav { display: none; }
+
+/* Two soft patches thin the ink locally, leaving darker clusters around them. */
+.painted-hero .ph-maple {
+  --maple-ink:
+    radial-gradient(ellipse at 34% 64%, rgb(0 0 0 / .16), #000 29%),
+    radial-gradient(ellipse at 79% 35%, rgb(0 0 0 / .28), #000 27%);
+  mask-image: var(--maple-ink);
+  mask-composite: intersect;
+  filter: blur(1.25px);
+  pointer-events: none;
+}
+
+@media (min-width: 761px) {
+  .ph-desktop-nav {
+    position: absolute;
+    z-index: 6;
+    top: clamp(20px, 3vh, 38px);
+    right: 4%;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font: 500 14px/1 Arial, sans-serif;
+  }
+
+  .ph-desktop-nav a {
+    color: #191917;
+    text-decoration: none;
+  }
+
+  .ph-desktop-nav a:first-child {
+    padding: 12px 6px;
+    text-shadow: 0 0 5px #e7e6e2, 0 0 10px #e7e6e2;
+  }
+
+  .ph-desktop-nav .ph-nav-work {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: #171715;
+    color: #f5f4ef;
+    font-size: 12px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+
+  .ph-desktop-nav a:hover { text-decoration: underline; }
+  .ph-desktop-nav a:focus-visible {
+    outline: 2px solid #4e4d48;
+    outline-offset: 4px;
+  }
+
+  .painted-hero .ph-mountains { top: 24%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The existing mouse motion still controls the branch's position and tilt. */
+  .painted-hero .ph-maple {
+    animation: ph-maple-ink-breathe 9s ease-in-out infinite;
+  }
+
+  @keyframes ph-maple-ink-breathe {
+    0%, 100% { opacity: .94; filter: blur(1px); }
+    34%      { opacity: .73; filter: blur(1.9px); }
+    60%      { opacity: .88; filter: blur(1.25px); }
+    80%      { opacity: .79; filter: blur(1.6px); }
+  }
+
+  /* Animate each leaf image independently of its existing falling path. */
+  .painted-hero .ph-leaves > span img {
+    animation:
+      ph-turn 2.7s ease-in-out var(--delay, 0s) infinite alternate,
+      ph-leaf-ink 5.6s ease-in-out var(--delay, 0s) infinite;
+  }
+
+  @keyframes ph-leaf-ink {
+    0%, 100% { opacity: .88; filter: blur(.3px); }
+    38%      { opacity: .56; filter: blur(.8px); }
+    61%      { opacity: .09; filter: blur(1.8px); }
+    82%      { opacity: .65; filter: blur(.65px); }
+  }
+}

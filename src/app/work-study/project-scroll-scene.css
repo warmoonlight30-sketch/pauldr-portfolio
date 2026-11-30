@@ -1,0 +1,38 @@
+.work-scroll-track {
+  position: relative;
+  display: block;
+}
+
+.work-scroll-panel {
+  position: relative;
+  display: flow-root;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The spacer supplies a real end to the pin for wheel, touch and keyboard. */
+  .work-scroll-track::after {
+    content: "";
+    display: block;
+    height: var(--work-hold, 0px);
+    pointer-events: none;
+  }
+  .work-scroll-track[data-pin-mode="sticky"] > .work-scroll-panel {
+    position: sticky;
+    top: var(--work-pin-top, 0px);
+  }
+  .work-scroll-track[data-pin-mode="offset"] > .work-scroll-panel {
+    transform: translate3d(0, var(--work-pin-offset, 0px), 0);
+  }
+
+  /* Move each painted sibling once, even when its flowers are nested.
+     The card and all of its ancestors stay on the pinned plane. */
+  .work-scroll-track[data-project="a4travels"] .work-study-stage :has(.work-card) > :not(.work-card):not(:has(.work-card)),
+  .work-scroll-track[data-project="linksentry"] .ls-scene {
+    translate: 0 var(--work-branch-y, 0px);
+  }
+  .work-scroll-track[data-replay-waiting] > .work-scroll-panel:not(:focus-within) {
+    opacity: 0;
+  }
+}

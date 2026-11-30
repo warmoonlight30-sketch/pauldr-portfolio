@@ -1,0 +1,406 @@
+.ls-project {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: clamp(64px, 7vw, 116px) 6vw;
+  color: #232321;
+}
+
+.ls-scene {
+  position: absolute;
+  inset-inline: 0;
+  top: 52%;
+  aspect-ratio: 3 / 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.ls-scene img { display: block; }
+.ls-branch { width: 100%; height: 100%; }
+.ls-bloom { position: absolute; transform: translate(-50%, -85%); }
+.ls-bloom img { width: 100%; transform-origin: 52% 88%; }
+.ls-bird, .ls-cat { position: absolute; height: auto; }
+.ls-bird { left: 58%; width: 5.8%; bottom: 43%; transform-origin: 55% 88%; }
+.ls-cat { left: 68%; width: 15%; bottom: 42.5%; transform-origin: 78% 86%; }
+
+.ls-card {
+  position: relative;
+  width: min(100%, 544px);
+  box-sizing: border-box;
+  border-inline: 1px solid #282825;
+  background: #f5f4ef;
+}
+.ls-card::before, .ls-card::after, .ls-link::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  right: -15px;
+  height: 1px;
+  background: #282825;
+  pointer-events: none;
+}
+.ls-card::before, .ls-link::before { top: 0; }
+.ls-card::after { bottom: 0; }
+
+.ls-preview {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.55;
+}
+.ls-mountains {
+  position: absolute;
+  z-index: -1;
+  width: 92%;
+  height: 88%;
+  object-fit: contain;
+  opacity: .75;
+}
+.ls-laptop { position: relative; width: 61%; margin-bottom: 3%; }
+.ls-laptop img {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: clamp(3px, .38vw, 7px) solid #262626;
+  border-radius: 7px 7px 2px 2px;
+}
+.ls-laptop::after {
+  content: "";
+  position: absolute;
+  top: 99%;
+  left: -10%;
+  width: 120%;
+  height: 12%;
+  background: linear-gradient(#888781, #d1d0c8 75%, #76756f);
+  clip-path: polygon(8% 0, 92% 0, 100% 85%, 99% 100%, 1% 100%, 0 85%);
+}
+
+.ls-copy { padding: 4% 4.5% 5%; }
+.ls-meta, .ls-copy li, .ls-link {
+  font-size: 11px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.ls-meta { margin: 0; text-align: right; }
+.ls-copy h2 {
+  margin: 12px 0;
+  font-size: clamp(29px, 2.15vw, 41px);
+  font-weight: 450;
+  line-height: 1.05;
+  letter-spacing: -.055em;
+}
+.ls-copy > p:not(.ls-meta) { margin: 0; line-height: 1.5; }
+.ls-copy ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+.ls-copy li { border: 1px solid #aaa69f; padding: 6px 10px; }
+.ls-link {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 19px 4.5%;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 650;
+}
+.ls-link:hover, .ls-link:focus-visible { background: #e8e5df; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ls-project[data-motion="ready"] :is(.ls-bloom img, .ls-preview, .ls-copy) {
+    opacity: 0;
+  }
+  .ls-project[data-motion="playing"] .ls-bloom img {
+    animation: ls-open 2.2s cubic-bezier(.2,.68,.25,1) var(--delay) both;
+  }
+  .ls-project[data-motion="playing"] .ls-bird { animation: ls-flight 6.8s ease-in-out both; }
+  .ls-project[data-motion="playing"] .ls-cat { animation: ls-reach 6.8s ease-in-out both; }
+  .ls-project[data-motion="playing"] .ls-preview { animation: ls-appear 1.5s ease-out both; }
+  .ls-project[data-motion="playing"] .ls-copy { animation: ls-appear 1.3s ease-out .45s both; }
+  .ls-laptop { transition: transform 1.2s cubic-bezier(.22,.65,.25,1); }
+  .ls-mountains { transition: opacity 1.2s; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ls-card:hover .ls-laptop { transform: translateY(-3px) scale(1.025); }
+  .ls-card:hover .ls-mountains { opacity: 1; }
+}
+@keyframes ls-open {
+  from { opacity: 0; transform: scale(.12) rotate(-9deg); }
+  45% { opacity: .9; }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes ls-appear {
+  from { opacity: 0; translate: 0 7px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes ls-flight {
+  0%, 19%, 34%, 43%, 100% { transform: none; }
+  26% { transform: translate(-10%, -20%) rotate(-4deg); }
+  60% { transform: translate(-78%, -92%) rotate(-11deg); }
+  72% { transform: translate(-105%, -108%) rotate(-5deg); }
+  91% { transform: translate(-9%, -13%) rotate(3deg); }
+}
+@keyframes ls-reach {
+  0%, 32%, 100% { transform: none; }
+  42% { transform: scale(1.015, .95); }
+  58%, 67% { transform: translate(-8%, 1.5%) rotate(-2deg); }
+}
+
+@media (max-width: 767px) {
+  .ls-project {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    padding: 48px 20px 76px;
+  }
+  .ls-scene {
+    position: relative;
+    flex: none;
+    inset: auto;
+    transform: none;
+    width: 150%;
+    align-self: flex-end;
+    margin-right: -20px;
+  }
+  .ls-card { width: min(100%, 430px); margin: 12px auto 0; }
+  .ls-copy { padding: 5%; }
+}
+
+/* LinkSentry: painted branch, perched animals, three-stage A4Travels flowers */
+.ls-project .ls-scene :is(.ls-cat, .ls-bird) {
+  animation: none;
+  transform: none;
+}
+
+.ls-flower-stages {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  /* The children inherit the image. Only they paint the sprite. */
+  background-size: 0 0;
+  background-repeat: no-repeat;
+}
+.ls-petals {
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-repeat: no-repeat;
+  background-size: 300% 100%;
+  transform-origin: 50% 87%;
+  opacity: 0;
+}
+.ls-bud  { background-position: left center; }
+.ls-half { background-position: center; }
+.ls-open { background-position: right center; opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ls-project[data-motion="ready"] .ls-scene,
+  .ls-project[data-motion="ready"] .ls-card {
+    opacity: 0;
+  }
+
+  .ls-project[data-motion="playing"] .ls-scene {
+    mask-image: linear-gradient(to right, transparent 36%, #000 62%);
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+    animation: ls-paint-from-right 1.85s cubic-bezier(.3,.08,.28,1) both;
+  }
+  .ls-project[data-motion="playing"] .ls-card {
+    animation: ls-frame-arrives 1.1s ease-out .95s both;
+  }
+  .ls-project[data-motion="playing"] .ls-preview {
+    animation: ls-appear 1.35s ease-out 1.2s both;
+  }
+  .ls-project[data-motion="playing"] .ls-copy {
+    animation: ls-appear 1.3s ease-out 1.75s both;
+  }
+  .ls-project[data-motion="playing"] .ls-petals {
+    animation-duration: 3.2s;
+    animation-delay: calc(.8s + var(--delay, 0s));
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+  }
+  .ls-project[data-motion="playing"] .ls-bud  { animation-name: ls-bud-stage; }
+  .ls-project[data-motion="playing"] .ls-half { animation-name: ls-half-stage; }
+  .ls-project[data-motion="playing"] .ls-open { animation-name: ls-open-stage; }
+}
+
+@keyframes ls-paint-from-right {
+  from { mask-position: 0% 50%; }
+  to   { mask-position: 100% 50%; }
+}
+@keyframes ls-frame-arrives {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes ls-bud-stage {
+  0%   { opacity: 0; transform: scale(.68); }
+  17%  { opacity: 1; transform: scale(.92); }
+  32%  { opacity: 1; }
+  53%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes ls-half-stage {
+  0%, 27% { opacity: 0; transform: scale(.9); }
+  49%, 59% { opacity: 1; transform: scale(1); }
+  81%, 100% { opacity: 0; }
+}
+@keyframes ls-open-stage {
+  0%, 54% { opacity: 0; transform: scale(.91); }
+  81% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* The outer span pins the stem to the bark. Only the artwork inside opens. */
+.ls-cluster-sprig {
+  position: absolute;
+  display: block;
+  transform-origin: 50% 91%;
+  pointer-events: none;
+}
+.ls-cluster-sprig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 91%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ls-project[data-motion="ready"] .ls-cluster-sprig img {
+    opacity: 0;
+  }
+  .ls-project[data-motion="playing"] .ls-cluster-sprig img {
+    animation: ls-cluster-unfold 2.8s cubic-bezier(.24,.63,.29,1)
+               var(--sprig-delay, 1s) both;
+  }
+}
+@keyframes ls-cluster-unfold {
+  0%   { opacity: 0; transform: rotate(-5deg) scale(.38,.56); }
+  40%  { opacity: .85; }
+  75%  { opacity: 1; transform: rotate(-1deg) scale(.94,.98); }
+  100% { opacity: 1; transform: rotate(0) scale(1); }
+}
+/* Room for petals above the painted branch */
+.ls-ink-envelope {
+  position: absolute;
+  inset: -25% 0;
+}
+
+.ls-ink-art {
+  position: absolute;
+  /* The envelope is 150% tall. One sixth on each side restores
+     the original branch rectangle and every twig coordinate. */
+  inset: calc(100% / 6) 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ls-project[data-motion="playing"] .ls-scene {
+    animation: none;
+    mask-image: none;
+  }
+
+  .ls-project[data-motion="playing"] .ls-ink-envelope {
+    animation: ls-roomy-ink-reveal 1.85s cubic-bezier(.3,.08,.28,1);
+  }
+}
+
+@keyframes ls-roomy-ink-reveal {
+  from, to {
+    mask-image: linear-gradient(to right, transparent 36%, #000 62%);
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+  }
+  from { mask-position: 0% 50%; }
+  to   { mask-position: 100% 50%; }
+}
+/* Shared ProjectCard placement */
+.ls-card-slot {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 544px);
+  min-width: 0;
+  justify-self: start;
+}
+.ls-card-slot > .work-card {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  translate: none;
+}
+
+@media (max-width: 767px) {
+  .ls-card-slot {
+    width: min(100%, 430px);
+    margin: 12px auto 0;
+  }
+}
+/* LinkSentry branch entrance on scroll */
+@media (prefers-reduced-motion: no-preference) {
+  .ls-project:not([data-motion="playing"]) .ls-scene {
+    opacity: 0;
+  }
+  .ls-project[data-motion="playing"] .ls-scene {
+    opacity: 1;
+    mask-image: none;
+    animation: none;
+  }
+  .ls-project[data-motion="playing"] .ls-ink-envelope {
+    mask-image: linear-gradient(90deg, transparent 37%, #000 63%);
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+    mask-position: 100% 50%;
+    animation: linksentry-branch-entrance 1.9s cubic-bezier(.22,.61,.36,1) both;
+  }
+}
+
+@keyframes linksentry-branch-entrance {
+  from { mask-position: 0% 50%; }
+  to   { mask-position: 100% 50%; }
+}
+
+/* Shared slow branch entrance */
+@media (prefers-reduced-motion: no-preference) {
+  #first-project .branch,
+  #first-project .branch::before,
+  #first-project .branch::after,
+  .ls-project[data-motion="playing"] .ls-ink-envelope {
+    animation-duration: 3.2s;
+    animation-timing-function: cubic-bezier(.42, 0, .58, 1);
+  }
+}
+
+
+/* LinkSentry mobile branch zoom */
+@media (max-width: 767px) {
+  .ls-project > .ls-scene {
+    width: 190%;
+    max-width: none;
+    align-self: flex-end;
+    margin-right: -20px;
+  }
+}
+
+
+/* LinkSentry mobile card spacing */
+@media (max-width: 767px) {
+  .ls-project > .ls-card-slot {
+    margin-top: -10px;
+  }
+}
+
+
+/* Tighter mobile spacing for both project cards */
+@media (max-width: 767px) {
+  #first-project .work-card {
+    position: relative;
+    top: -10px;
+  }
+
+  .ls-project > .ls-card-slot {
+    margin-top: -20px;
+  }
+}

@@ -1,0 +1,264 @@
+.pdr-topbar {
+  position: absolute;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(14px, 2.2vh, 24px) clamp(20px, 2.8vw, 58px);
+  color: #151513;
+  font-family: Arial, sans-serif;
+}
+
+.pdr-topbar a { color: inherit; text-decoration: none; }
+.pdr-logo, .pdr-logo img { display: block; width: 44px; height: 44px; }
+.pdr-logo img { object-fit: contain; }
+
+.pdr-wide-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 1.9vw, 38px);
+}
+
+.pdr-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.pdr-nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 10px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pdr-contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-grid;
+  place-items: center;
+  min-width: 106px;
+  min-height: 42px;
+  box-sizing: border-box;
+  border: 1px solid rgb(31 31 29 / 28%);
+  background: #0d0d0c;
+}
+
+.pdr-contact::before {
+  content: "";
+  position: absolute;
+  inset: -12px -16px;
+  background: #eeeDE9;
+  filter: url(#pdr-nav-brush);
+  transform: translateX(-112%);
+}
+
+.pdr-contact span {
+  position: relative;
+  color: white;
+  mix-blend-mode: difference;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+.pdr-language { font-size: 12px; letter-spacing: .08em; }
+.pdr-filter { position: absolute; pointer-events: none; }
+.pdr-menu { display: none; }
+
+.pdr-nav-link:focus-visible::after { transform: scaleX(1); }
+.pdr-contact:focus-visible::before { transform: translateX(0); }
+.pdr-topbar :is(a, summary):focus-visible {
+  outline: 2px solid #57554e;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .pdr-nav-link:hover::after { transform: scaleX(1); }
+  .pdr-contact:hover::before { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pdr-nav-link::after { transition: transform 240ms ease; }
+  .pdr-contact::before {
+    transition: transform 620ms cubic-bezier(.32,.08,.25,1);
+  }
+}
+
+@media (max-width: 760px) {
+  .pdr-topbar { padding: 12px 5%; }
+  .pdr-logo, .pdr-logo img { width: 40px; height: 40px; }
+  .pdr-wide-nav { display: none; }
+  .pdr-menu { position: relative; display: block; }
+  .pdr-menu summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    list-style: none;
+    cursor: pointer;
+    background: rgb(245 244 239 / 92%);
+  }
+  .pdr-menu summary::-webkit-details-marker { display: none; }
+  .pdr-menu summary i {
+    display: block;
+    width: 20px;
+    height: 7px;
+    border-block: 1px solid currentColor;
+  }
+  .pdr-menu nav {
+    position: absolute;
+    right: 0;
+    top: 52px;
+    display: grid;
+    justify-items: start;
+    width: 170px;
+    padding: 10px 18px 16px;
+    border: 1px solid #aaa79e;
+    background: #efeee9;
+  }
+  .pdr-menu .pdr-contact { margin: 5px 0 14px; }
+}
+/* Rolling header labels and larger PDR mark */
+.pdr-topbar {
+  padding-block: clamp(10px, 1.4vh, 16px);
+}
+
+.pdr-topbar .pdr-logo,
+.pdr-topbar .pdr-logo img {
+  width: 60px;
+  height: 60px;
+}
+
+.pdr-logo img {
+  object-fit: contain;
+  transform: scale(1.12);
+  transform-origin: center;
+}
+
+.pdr-word-window {
+  display: block;
+  height: 1.15em;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.pdr-word-track,
+.pdr-word-track > span { display: block; }
+
+.pdr-nav-link::after {
+  bottom: 8px;
+  transform-origin: right center;
+}
+
+.pdr-contact::before { content: none; }
+
+.pdr-brush-layer {
+  position: absolute;
+  inset: -12px -16px;
+  pointer-events: none;
+  background: #eeede9;
+  filter: url(#pdr-nav-brush);
+  transform: translateX(-115%);
+}
+
+.pdr-contact:focus-visible .pdr-brush-layer {
+  transform: translateX(0) !important;
+}
+
+.pdr-nav-link:focus-visible .pdr-word-track {
+  transform: translateY(-50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pdr-nav-link:hover .pdr-word-track { transform: translateY(-50%); }
+  .pdr-nav-link:hover::after { transform-origin: left center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pdr-word-track {
+    transition: transform 340ms cubic-bezier(.22,.68,.25,1);
+  }
+
+  .pdr-nav-link::after {
+    transition: transform 280ms cubic-bezier(.22,.68,.25,1);
+  }
+}
+
+@media (max-width: 760px) {
+  .pdr-topbar .pdr-logo,
+  .pdr-topbar .pdr-logo img {
+    width: 48px;
+    height: 48px;
+  }
+}
+/* Rolling Contact label and stronger nav underline */
+.pdr-topbar .pdr-nav-link::after {
+  height: 2px;
+  bottom: 9px;
+  background: currentColor;
+}
+
+.pdr-contact .pdr-contact-window {
+  display: block;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15;
+  color: white;
+  mix-blend-mode: difference;
+}
+
+/* Invert the visible lettering once, above the moving brush. */
+.pdr-contact .pdr-contact-window span {
+  display: block;
+  position: static;
+  color: inherit;
+  line-height: inherit;
+  mix-blend-mode: normal;
+}
+
+.pdr-contact-track { transform: translateY(0); }
+
+@media (hover: hover) and (pointer: fine) {
+  .pdr-contact:hover .pdr-contact-track {
+    transform: translateY(-50%);
+  }
+}
+
+.pdr-contact:focus-visible .pdr-contact-track {
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pdr-contact-track {
+    transition: transform 360ms cubic-bezier(.22,.68,.25,1);
+  }
+}
+/* Gray Contact border on hover */
+@media (hover: hover) {
+  .pdr-topbar .pdr-contact:hover {
+    border-color: #999792;
+  }
+}
+
+.pdr-topbar .pdr-contact:focus-visible {
+  border-color: #999792;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pdr-topbar .pdr-contact {
+    transition: border-color 220ms ease;
+  }
+}

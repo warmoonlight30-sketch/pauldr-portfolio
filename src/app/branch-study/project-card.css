@@ -1,0 +1,594 @@
+.work-card {
+  --ink: #302e2a;
+  --paper: #f5f4ef;
+  position: absolute;
+  z-index: 2;
+  right: 6%;
+  top: 52%;
+  translate: 0 -50%;
+  width: min(29vw, 470px);
+  box-sizing: border-box;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+
+.work-card::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ink), var(--ink)) left top 7px / 100% 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) right 7px top / 1px 100% no-repeat,
+    linear-gradient(var(--ink), var(--ink)) right bottom 7px / 100% 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) left 7px bottom / 1px 100% no-repeat;
+}
+
+.work-visual {
+  aspect-ratio: 1.65;
+  display: grid;
+  place-items: center;
+}
+
+.work-laptop {
+  width: 75%;
+  filter: drop-shadow(0 5px 4px rgb(40 36 30 / 16%));
+}
+
+.work-screen {
+  width: 84%;
+  margin: auto;
+  padding: 2% 1.5% 2.5%;
+  box-sizing: border-box;
+  border-radius: 5px 5px 1px 1px;
+  background: #292827;
+}
+
+.work-screen img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+
+.work-laptop-base {
+  position: relative;
+  height: clamp(14px, 1.5vw, 24px);
+  background: linear-gradient(#8d8d89, #d5d4ce 75%, #73736e);
+  clip-path: polygon(8% 0, 92% 0, 100% 88%, 99% 100%, 1% 100%, 0 88%);
+}
+
+.work-laptop-base::after {
+  content: "";
+  position: absolute;
+  inset: 13% 15% 48%;
+  background: repeating-linear-gradient(90deg, #777 0 3px, #aaa 3px 4px);
+  opacity: 0.55;
+}
+
+.work-copy { padding: 0 5% 5%; }
+
+.work-meta, .work-tags, .work-link {
+  font-size: clamp(10px, 0.75vw, 12px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.work-meta, .work-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.work-copy h2 {
+  margin: 0.5em 0;
+  font-size: clamp(24px, 2vw, 36px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.work-copy p {
+  margin: 0 0 1em;
+  font-size: clamp(14px, 0.96vw, 16px);
+  line-height: 1.45;
+}
+
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-tags li { padding: 5px 9px; border: 1px solid #aaa7a0; }
+
+.work-link {
+  min-height: 44px;
+  padding: 12px 5%;
+  border-top: 1px solid var(--ink);
+  color: inherit;
+  text-decoration: none;
+}
+
+.work-link:hover, .work-link:focus-visible { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .scene:has(.work-card) {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 100svh;
+    padding: clamp(185px, 33svh, 300px) 0 28px;
+  }
+
+  .scene:has(.work-card) .branch {
+    inset: 0 0 auto;
+    height: clamp(280px, 46svh, 440px);
+    background-position: left 56%;
+    background-size: 200% auto;
+  }
+
+  .scene:has(.work-card) .flower-map {
+    left: 0;
+    top: 56%;
+    width: 200%;
+    transform: translateY(-56%);
+  }
+
+  .work-card {
+    position: relative;
+    inset: auto;
+    translate: none;
+    width: 90%;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-card[data-visible="false"] { opacity: 0; }
+
+  .work-card[data-visible="true"] {
+    animation: work-paper-in 0.6s ease 0.35s both;
+  }
+
+  .work-card[data-visible="true"]::before {
+    animation: work-frame-in 1.15s ease-in-out 0.35s both;
+  }
+
+  .work-card[data-visible="true"] .work-laptop {
+    animation: work-laptop-in 1.2s ease 1.05s both;
+  }
+
+  .work-card[data-visible="true"] :is(.work-meta, h2, p, .work-tags, .work-link) {
+    animation: work-copy-in 0.75s ease both;
+  }
+
+  .work-card[data-visible="true"] .work-meta { animation-delay: 1.8s; }
+  .work-card[data-visible="true"] h2         { animation-delay: 2.05s; }
+  .work-card[data-visible="true"] p          { animation-delay: 2.3s; }
+  .work-card[data-visible="true"] .work-tags { animation-delay: 2.5s; }
+  .work-card[data-visible="true"] .work-link { animation-delay: 2.7s; }
+
+  @keyframes work-paper-in {
+    from { background-color: transparent; }
+    to   { background-color: var(--paper); }
+  }
+
+  @keyframes work-frame-in {
+    from { background-size: 0% 1px, 1px 0%, 0% 1px, 1px 0%; }
+    to   { background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%; }
+  }
+
+  @keyframes work-laptop-in {
+    from { opacity: 0; clip-path: inset(0 0 100%); }
+    to   { opacity: 1; clip-path: inset(0); }
+  }
+
+  @keyframes work-copy-in {
+    from { opacity: 0; transform: translateY(5px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* A4Travels ink landscape */
+.work-visual {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.62;
+}
+
+.work-visual::before {
+  content: "";
+  position: absolute;
+  inset: 9% 5% 7%;
+  background: url("/art/castle-mountain.png") center / contain no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.76;
+  pointer-events: none;
+}
+
+.work-laptop {
+  position: relative;
+  z-index: 1;
+  width: 73%;
+}
+
+.work-link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.work-link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #191917;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.work-link:focus-visible,
+.work-link:active {
+  color: #fff;
+  text-decoration: none;
+}
+
+.work-link:focus-visible::before,
+.work-link:active::before {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .work-link:hover {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .work-link:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-card[data-visible="true"] .work-visual::before {
+    animation: ink-landscape-in 1.25s ease-out 1.05s both;
+  }
+
+  .work-link::before {
+    transition: transform 420ms cubic-bezier(.22,.7,.25,1);
+  }
+
+  .work-link {
+    transition: color 220ms ease;
+  }
+
+  @keyframes ink-landscape-in {
+    from { opacity: 0; }
+    to   { opacity: 0.76; }
+  }
+}
+
+/* Directional project ink */
+@property --work-ink-radius {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.work-link::before {
+  transform-origin: var(--ink-edge, left) center;
+}
+
+.work-visual {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.work-visual:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
+
+/* A broad translucent wash carries a narrower, darker edge. */
+.work-visual::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 7% 4%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background: radial-gradient(
+    ellipse farthest-corner at var(--ink-x, 0%) var(--ink-y, 50%),
+    rgb(75 65 52 / 16%) 0%,
+    rgb(78 69 56 / 23%) 67%,
+    rgb(80 72 58 / 34%) 83%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse farthest-corner at var(--ink-x, 0%) var(--ink-y, 50%),
+    black calc(var(--work-ink-radius) - 12%),
+    transparent var(--work-ink-radius)
+  );
+}
+
+@media (hover: hover) {
+  .work-visual:hover::after { --work-ink-radius: 116%; }
+  .work-visual:hover .work-screen img { filter: saturate(1.15) contrast(1.07); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-visual::after {
+    transition: --work-ink-radius 720ms cubic-bezier(.2,.65,.24,1);
+  }
+
+  .work-screen img { transition: filter 650ms ease; }
+
+  .work-link::before {
+    transition: transform 520ms cubic-bezier(.22,.68,.22,1);
+  }
+}
+/* Reference laptop hover and ink footer */
+.work-visual::after {
+  content: none;
+}
+
+.work-visual .work-screen img,
+.work-visual:hover .work-screen img {
+  filter: none;
+}
+
+/* Scale independently of the laptop's existing entrance animation. */
+.work-laptop {
+  scale: 1;
+  transform-origin: 50% 60%;
+}
+
+.work-link {
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--paper, #f5f4ef);
+}
+
+.work-link::before {
+  z-index: 0;
+  inset: -6px;
+  background: #111;
+  transform: none;
+  filter: url("#a4-footer-ink");
+  clip-path: ellipse(0% 165% at var(--ink-x, 0%) 50%);
+}
+
+.work-link-label,
+.work-link-arrow {
+  position: relative;
+  z-index: 1;
+  color: white;
+  mix-blend-mode: difference;
+}
+
+.work-link:focus-visible::before,
+.work-link:active::before {
+  transform: none;
+  clip-path: ellipse(116% 165% at var(--ink-x, 0%) 50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-visual:hover .work-laptop { scale: 1.055; }
+
+  .work-link:hover::before {
+    transform: none;
+    clip-path: ellipse(116% 165% at var(--ink-x, 0%) 50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-laptop {
+    transition: scale 480ms cubic-bezier(.2,.7,.25,1);
+  }
+
+  .work-link::before {
+    transition: clip-path 620ms cubic-bezier(.35,.03,.2,1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-visual:hover .work-laptop { scale: 1; }
+  .work-link::before { transition: none; }
+}
+/* Moving landscape and dry-brush footer */
+.work-visual { overflow: hidden; }
+.work-visual::after { content: none; }
+
+.work-link::before { content: none; }
+.work-link .work-brush {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.work-brush-shape {
+  transform-box: view-box;
+  transform: translateX(-116%);
+}
+
+.work-link .work-link-label {
+  display: block;
+  height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2;
+}
+.work-label-track,
+.work-label-track > span { display: block; }
+
+.work-link:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-visual::before {
+    transform-origin: center 58%;
+    translate: var(--mountain-x, 0px) var(--mountain-y, 0px);
+    transition: translate 260ms ease-out, scale 520ms ease-out;
+  }
+  .work-visual:hover::before { scale: 1.07; }
+
+  .work-visual .work-laptop {
+    translate: var(--laptop-x, 0px) var(--laptop-y, 0px);
+    transition: translate 240ms ease-out, scale 500ms ease-out;
+  }
+  .work-visual:hover .work-laptop { scale: 1.05; }
+
+  .work-label-track { transition: transform 380ms cubic-bezier(.22,.68,.22,1); }
+  .work-link:hover .work-label-track { transform: translateY(-50%); }
+}
+/* Reference card dimensions and extended ink rules */
+.work-card {
+  --rule: #191917;
+  --overhang: 14px;
+  --footer-height: 56px;
+  width: min(544px, 39vw, calc(85svh - 48px));
+  aspect-ratio: 544 / 636;
+  display: grid;
+  grid-template-rows: auto 1fr var(--footer-height);
+  top: 50%;
+}
+
+/* Four individual strokes cross at the corners. */
+.work-card::before {
+  inset: calc(0px - var(--overhang));
+  z-index: 3;
+  background:
+    linear-gradient(var(--rule), var(--rule))
+      left top var(--overhang) / 100% 1px no-repeat,
+    linear-gradient(var(--rule), var(--rule))
+      right var(--overhang) top / 1px 100% no-repeat,
+    linear-gradient(var(--rule), var(--rule))
+      right bottom var(--overhang) / 100% 1px no-repeat,
+    linear-gradient(var(--rule), var(--rule))
+      left var(--overhang) bottom / 1px 100% no-repeat;
+}
+
+/* The footer divider crosses the side rails just like the top rule. */
+.work-card::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: calc(0px - var(--overhang));
+  right: calc(0px - var(--overhang));
+  bottom: var(--footer-height);
+  height: 1px;
+  background: var(--rule);
+  pointer-events: none;
+}
+
+.work-card .work-visual {
+  width: 100%;
+  aspect-ratio: 544 / 350;
+}
+
+.work-card .work-laptop {
+  width: 70%;
+}
+
+.work-card .work-copy {
+  align-self: center;
+  padding: 8px 4.4% 18px;
+}
+
+.work-card .work-copy h2 {
+  margin: 12px 0 14px;
+  font-size: clamp(28px, 2.3vw, 38px);
+  line-height: 1.05;
+}
+
+.work-card .work-link {
+  box-sizing: border-box;
+  height: var(--footer-height);
+  min-height: 0;
+  padding: 0 4.4%;
+  border-top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-card[data-visible="false"]::after { opacity: 0; }
+  .work-card[data-visible="true"]::after {
+    animation: project-divider-in 750ms ease-out 0.7s both;
+  }
+  @keyframes project-divider-in {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+}
+
+@media (max-width: 760px) {
+  .work-card {
+    --overhang: 9px;
+    --footer-height: 50px;
+    top: auto;
+    width: 90%;
+    max-width: 544px;
+    aspect-ratio: auto;
+  }
+
+  .work-card .work-copy {
+    padding: 8px 5% 18px;
+  }
+}
+/* A4Travels linked picture and brush hover */
+.work-card .work-screen {
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Clip the zoom to the screenshot's own rectangle, inside the bezel. */
+  .work-card .work-screen img {
+    transform-origin: 50% 45%;
+    scale: 1;
+    clip-path: inset(0);
+    transition:
+      scale 800ms cubic-bezier(.22,.08,.34,1),
+      clip-path 800ms cubic-bezier(.22,.08,.34,1);
+  }
+
+  .work-card:has(.work-visual:hover, .work-link:hover) .work-screen img {
+    scale: 1.045;
+    clip-path: inset(1.94% 2.15% 2.37%);
+  }
+
+  /* The footer hover also brings forward the laptop and its painted surround. */
+  .work-card:has(.work-link:hover) .work-laptop {
+    scale: 1.05;
+  }
+
+  .work-card:has(.work-link:hover) .work-visual::before {
+    scale: 1.07;
+  }
+
+  .work-card .work-visual .work-laptop {
+    transition:
+      translate 240ms ease-out,
+      scale 800ms cubic-bezier(.22,.08,.34,1);
+  }
+
+  .work-card .work-visual::before {
+    transition:
+      translate 260ms ease-out,
+      scale 800ms cubic-bezier(.22,.08,.34,1);
+  }
+
+  .work-card .work-label-track {
+    transition: transform 480ms cubic-bezier(.22,.08,.34,1);
+  }
+}
